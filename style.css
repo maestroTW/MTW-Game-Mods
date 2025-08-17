@@ -1,0 +1,246 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 30px;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    font-size: 2.5rem;
+    color: #f8f8f8;
+    grid-column: 1 / -1;
+}
+
+    /* Nav menu */
+.games-nav {
+    position: sticky;
+    top: 150px;
+    align-self: start;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.games-nav h2 {
+    margin-top: 0;
+    color: #4cc9f0;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.games-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.games-list li {
+    margin-bottom: 10px;
+}
+
+.games-list a {
+    display: block;
+    padding: 10px 15px;
+    color: #e2e2e2;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.games-list a:hover {
+    background: rgba(76, 201, 240, 0.2);
+    color: #fff;
+}
+
+.games-list a.active {
+    background: rgba(76, 201, 240, 0.3);
+    color: #4cc9f0;
+    font-weight: bold;
+}
+
+/* Main */
+.main-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.section-title {
+    text-align: center;
+    margin: 40px 0 20px;
+    font-size: 1.8rem;
+    color: #4cc9f0;
+    position: relative;
+    width: 100%;
+    scroll-margin-top: 20px;
+}
+
+.section-title:before,
+.section-title:after {
+    content: "";
+    display: inline-block;
+    width: 30%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #4cc9f0, transparent);
+    position: absolute;
+    top: 50%;
+}
+
+.section-title:before {
+    left: 0;
+}
+
+.section-title:after {
+    right: 0;
+}
+
+.section-title span {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    padding: 0 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.mods-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 30px;
+}
+
+.mod-card {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 20px;
+    width: 300px;
+    text-align: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.mod-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.3);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.mod-card img {
+    width: 100%;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.mod-card:hover img {
+    transform: scale(1.05);
+}
+
+.mod-title {
+    margin-top: 15px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #4cc9f0;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.mod-description {
+    margin-top: 10px;
+    color: #e2e2e2;
+    font-size: 0.9rem;
+    min-height: 40px;
+}
+
+.icon-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.icon-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    color: white;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.steam-icon {
+    background: linear-gradient(135deg, #1a9fff, #0066cc);
+}
+
+.github-icon {
+    background: linear-gradient(135deg, #333, #000);
+}
+
+.youtube-icon {
+    background: linear-gradient(135deg, #ff0000, #cc0000);
+}
+
+.icon-link:hover {
+    transform: translateY(-3px) scale(1.1);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+footer {
+    margin-top: 50px;
+    text-align: center;
+    color: #aaa;
+    font-size: 0.8rem;
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 768px) {
+    body {
+    grid-template-columns: 1fr;
+    }
+    
+    .games-nav {
+    position: static;
+    margin-bottom: 30px;
+    }
+}
+
+/* golden cards */
+.mod-card.featured {
+    position: relative;
+    overflow: hidden;
+}
+
+.mod-card.featured::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #ffd700, #daa520, #ffd700);
+    z-index: -1;
+    border-radius: 17px;
+    animation: goldenGlow 3s ease infinite;
+}
+
+@keyframes goldenGlow {
+    0% { opacity: 0.8; }
+    50% { opacity: 1; }
+    100% { opacity: 0.8; }
+}
